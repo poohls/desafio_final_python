@@ -1,0 +1,268 @@
+2026-07-24 17:03:42,968 | INFO | pipeline.main | ========== INÍCIO DO PIPELINE ==========
+2026-07-24 17:03:42,974 | INFO | pipeline.main | Etapa 1/4: BRONZE — ingestão do dado bruto
+2026-07-24 17:03:45,154 | INFO | pipeline.bronze | Arquivo lido: Dataset_vendas_1.csv (101000 linhas, 21 colunas)
+2026-07-24 17:03:45,175 | INFO | pipeline.bronze | Bronze concluída: 101000 linhas com metadados de auditoria adicionados.
+2026-07-24 17:03:46,614 | INFO | pipeline.quality | [bronze] Qualidade validada: 101000 linhas, 24 colunas, 0 duplicatas.
+2026-07-24 17:03:46,621 | INFO | pipeline.main | Etapa 2/4: SILVER — limpeza e padronização
+2026-07-24 17:03:46,621 | INFO | etl.silver | Iniciando conversao_tipos (101000 registros)
+2026-07-24 17:03:46,627 | INFO | etl.silver | Convertendo tipos das colunas...
+2026-07-24 17:03:47,360 | INFO | etl.silver | conversao_tipos finalizada em 0.733 segundos
+2026-07-24 17:03:47,360 | INFO | etl.silver | Iniciando remover_duplicatas (101000 registros)
+2026-07-24 17:03:47,362 | INFO | etl.silver | Removendo registros duplicados...
+2026-07-24 17:03:47,839 | WARNING | etl.silver | [AVISO] 1000 registros duplicados removidos
+2026-07-24 17:03:47,839 | INFO | etl.silver | remover_duplicatas finalizada em 0.479 segundos
+2026-07-24 17:03:47,839 | INFO | etl.silver | Iniciando tratar_formato_cpf (100000 registros)
+2026-07-24 17:03:47,844 | INFO | etl.silver | Executando tratamento de formato de CPF...
+2026-07-24 17:03:48,108 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2414 valores reformatados (removido 'X' e adicionada pontuação)
+2026-07-24 17:03:48,108 | INFO | etl.silver | tratar_formato_cpf finalizada em 0.267 segundos
+2026-07-24 17:03:48,108 | INFO | etl.silver | Iniciando tratar_nulos_texto (100000 registros)
+2026-07-24 17:03:48,108 | INFO | etl.silver | Executando tratamento de valores nulos em colunas de texto...
+2026-07-24 17:03:48,140 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2488 valores '123' anulados
+2026-07-24 17:03:48,143 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 4488 valores nulos preenchidos com 'nao_informado'
+2026-07-24 17:03:48,158 | WARNING | etl.silver | [AVISO] 'Cidade': 2000 valores nulos preenchidos com 'nao_informado'
+2026-07-24 17:03:48,158 | INFO | etl.silver | tratar_nulos_texto finalizada em 0.047 segundos
+2026-07-24 17:03:48,158 | INFO | etl.silver | Iniciando criar_flag_avaliacao (100000 registros)
+2026-07-24 17:03:48,161 | INFO | etl.silver | Executando criação da coluna 'Avaliacao informada'...
+2026-07-24 17:03:48,164 | INFO | etl.silver | [OK] Coluna 'Avaliacao informada' criada a partir de 'Avaliação do produto'
+2026-07-24 17:03:48,164 | INFO | etl.silver | criar_flag_avaliacao finalizada em 0.006 segundos
+2026-07-24 17:03:48,164 | INFO | etl.silver | Iniciando tratar_datas (100000 registros)
+2026-07-24 17:03:48,167 | INFO | etl.silver | Executando tratamento de datas...
+2026-07-24 17:04:22,128 | WARNING | etl.silver | [AVISO] 'Data da venda': 0 datas não reconhecidas
+2026-07-24 17:04:52,423 | WARNING | etl.silver | [AVISO] 'Data da retirada': 0 datas não reconhecidas
+2026-07-24 17:04:52,424 | INFO | etl.silver | tratar_datas finalizada em 64.257 segundos
+2026-07-24 17:04:52,425 | INFO | etl.silver | Iniciando padronizar_colunas_texto (100000 registros)
+2026-07-24 17:04:52,425 | INFO | etl.silver | Executando padronização de colunas de texto...
+2026-07-24 17:04:52,772 | INFO | etl.silver | [OK] Colunas de texto padronizadas: ['Cidade', 'Status de envio']
+2026-07-24 17:04:52,772 | INFO | etl.silver | padronizar_colunas_texto finalizada em 0.347 segundos
+2026-07-24 17:04:52,772 | INFO | etl.silver | Iniciando padronizar_coluna_estado (100000 registros)
+2026-07-24 17:04:52,772 | INFO | etl.silver | Executando padronização da coluna de estado...
+2026-07-24 17:04:53,072 | INFO | etl.silver | [OK] Coluna 'Estado' padronizada para sigla (UF)
+2026-07-24 17:04:53,073 | INFO | etl.silver | padronizar_coluna_estado finalizada em 0.300 segundos
+2026-07-24 17:04:53,074 | INFO | etl.silver | Iniciando tratar_frete_nulo (100000 registros)
+2026-07-24 17:04:53,075 | INFO | etl.silver | Executando tratamento de nulos em 'Valor do frete'...
+2026-07-24 17:04:53,127 | WARNING | etl.silver | [AVISO] 'Valor do frete': 2000 valores nulos preenchidos com a mediana por 'Estado'
+2026-07-24 17:04:53,127 | INFO | etl.silver | tratar_frete_nulo finalizada em 0.060 segundos
+2026-07-24 17:04:53,127 | INFO | etl.silver | Iniciando tratar_produtos (100000 registros)
+2026-07-24 17:04:53,127 | INFO | etl.silver | Executando tratamento de nomes de produto...
+2026-07-24 17:04:53,326 | INFO | etl.silver | [OK] Todos os valores de 'Produto' foram reconhecidos ou corrigidos.
+2026-07-24 17:04:53,341 | INFO | etl.silver | tratar_produtos finalizada em 0.204 segundos
+2026-07-24 17:04:53,342 | INFO | etl.silver | Iniciando tratar_sexo (100000 registros)
+2026-07-24 17:04:53,342 | INFO | etl.silver | Executando padronização da coluna de sexo...
+2026-07-24 17:04:53,491 | INFO | etl.silver | [OK] Coluna 'Sexo do cliente' padronizada. Valores únicos: <ArrowStringArray>
+['M', 'F', 'Outro']
+Length: 3, dtype: str
+2026-07-24 17:04:53,493 | INFO | etl.silver | tratar_sexo finalizada em 0.150 segundos
+2026-07-24 17:04:53,493 | INFO | etl.silver | Iniciando tratar_valores_negativos (100000 registros)
+2026-07-24 17:04:53,494 | INFO | etl.silver | Executando correção de valores negativos...
+2026-07-24 17:04:53,494 | WARNING | etl.silver | [AVISO] 'Quantidade vendida': 2000 valores negativos corrigidos para positivos
+2026-07-24 17:04:53,499 | WARNING | etl.silver | [AVISO] 'Preço unitário': 2000 valores negativos corrigidos para positivos
+2026-07-24 17:04:53,501 | INFO | etl.silver | tratar_valores_negativos finalizada em 0.007 segundos
+2026-07-24 17:04:53,501 | INFO | etl.silver | Iniciando tratar_email_sem_arroba (100000 registros)
+2026-07-24 17:04:53,502 | INFO | etl.silver | Executando correção de e-mails sem '@'...
+2026-07-24 17:04:53,547 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1324 valores sem '@' corrigidos (inserido antes de 'exemplo.com')
+2026-07-24 17:04:53,547 | INFO | etl.silver | tratar_email_sem_arroba finalizada em 0.056 segundos
+2026-07-24 17:04:53,547 | INFO | etl.silver | Iniciando adicionar_dominio_email (100000 registros)
+2026-07-24 17:04:53,558 | INFO | etl.silver | Executando verificação de domínio de e-mail...
+2026-07-24 17:04:53,578 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1312 valores sem '@exemplo.com' corrigidos
+2026-07-24 17:04:53,579 | INFO | etl.silver | adicionar_dominio_email finalizada em 0.021 segundos
+2026-07-24 17:04:53,579 | INFO | etl.silver | Iniciando transformar_para_bool (100000 registros)
+2026-07-24 17:04:53,580 | INFO | etl.silver | Executando transformação de colunas de texto para booleano...
+2026-07-24 17:04:53,645 | INFO | etl.silver | [OK] 'Status de desconto': todos os valores transformados para booleano
+2026-07-24 17:04:53,710 | INFO | etl.silver | [OK] 'Item promocional': todos os valores transformados para booleano
+2026-07-24 17:04:53,711 | INFO | etl.silver | transformar_para_bool finalizada em 0.131 segundos
+2026-07-24 17:04:53,712 | INFO | etl.silver | Iniciando normalizar_nome_coluna (100000 registros)
+2026-07-24 17:04:53,712 | INFO | etl.silver | Normalizando nomes das colunas...
+2026-07-24 17:04:53,718 | INFO | etl.silver | [OK] Quantidade de nomes das colunas normalizados: 27
+2026-07-24 17:04:53,719 | INFO | etl.silver | normalizar_nome_coluna finalizada em 0.007 segundos
+2026-07-24 17:04:54,515 | INFO | pipeline.quality | [silver] Qualidade validada: 100000 linhas, 27 colunas, 0 duplicatas.
+2026-07-24 17:04:54,528 | INFO | pipeline.main | Etapa 3/4: GOLD — modelagem dimensional e agregações
+2026-07-24 17:04:54,967 | INFO | pipeline.gold | dim_produto criada com 3 linhas
+2026-07-24 17:04:56,665 | INFO | pipeline.gold | dim_cliente criada com 95514 linhas
+2026-07-24 17:04:56,726 | INFO | pipeline.gold | dim_localidade criada com 42 linhas
+2026-07-24 17:04:56,781 | INFO | pipeline.gold | dim_tempo criada com 1096 linhas
+2026-07-24 17:04:57,840 | INFO | pipeline.gold | fato_vendas criada com 100000 linhas
+2026-07-24 17:04:57,942 | INFO | pipeline.gold | Tabelas agregadas (agg_vendas_mensal_produto, agg_vendas_por_regiao, agg_logistica) criadas.
+2026-07-24 17:04:57,992 | INFO | pipeline.gold | serie_temporal_estoque criada com 3285 linhas
+2026-07-24 17:04:58,773 | INFO | pipeline.gold | Camada GOLD construída com sucesso em data\gold\dw_vendas.duckdb
+2026-07-24 17:04:58,806 | INFO | pipeline.main | Etapa 4/4: Validação de integridade e reconciliação
+2026-07-24 17:04:58,885 | INFO | pipeline.quality | Validação de integridade da gold concluída: {'fato_vendas.data_key_nulos': 0, 'fato_vendas.produto_key_nulos': 0, 'fato_vendas.cliente_key_nulos': 0, 'fato_vendas.localidade_key_nulos': 0, 'dim_produto_linhas': 3, 'dim_cliente_linhas': 95514, 'dim_localidade_linhas': 42, 'dim_tempo_linhas': 1096, 'fato_vendas_linhas': 100000, 'agg_vendas_mensal_produto_linhas': 108, 'agg_vendas_por_regiao_linhas': 432, 'agg_logistica_linhas': 144, 'serie_temporal_estoque_linhas': 3285, 'quantidade_vendida_invalida': 0}
+2026-07-24 17:04:58,953 | INFO | pipeline.quality | Reconciliação silver -> gold OK: {'soma_quantidade_silver': 300475, 'soma_quantidade_gold': 300475, 'reconciliacao_quantidade_ok': True, 'linhas_silver': 100000, 'linhas_gold': 100000, 'reconciliacao_linhas_ok': True}
+2026-07-24 17:04:58,968 | INFO | pipeline.main | ========== PIPELINE CONCLUÍDO COM SUCESSO ==========
+2026-07-27 14:39:38,330 | INFO | pipeline.main | ========== INÍCIO DO PIPELINE ==========
+2026-07-27 14:39:38,333 | INFO | pipeline.main | Etapa 1/4: BRONZE — ingestão do dado bruto
+2026-07-27 14:39:40,263 | INFO | pipeline.bronze | Arquivo lido: Dataset_vendas_1.csv (101000 linhas, 21 colunas)
+2026-07-27 14:39:40,300 | INFO | pipeline.bronze | Bronze concluída: 101000 linhas com metadados de auditoria adicionados.
+2026-07-27 14:39:41,528 | INFO | pipeline.quality | [bronze] Qualidade validada: 101000 linhas, 24 colunas, 0 duplicatas.
+2026-07-27 14:39:41,535 | INFO | pipeline.main | Etapa 2/4: SILVER — limpeza e padronização
+2026-07-27 14:39:41,539 | INFO | etl.silver | Iniciando conversao_tipos (101000 registros)
+2026-07-27 14:39:41,539 | INFO | etl.silver | Convertendo tipos das colunas...
+2026-07-27 14:39:42,066 | INFO | etl.silver | conversao_tipos finalizada em 0.527 segundos
+2026-07-27 14:39:42,067 | INFO | etl.silver | Iniciando remover_duplicatas (101000 registros)
+2026-07-27 14:39:42,067 | INFO | etl.silver | Removendo registros duplicados...
+2026-07-27 14:39:42,507 | WARNING | etl.silver | [AVISO] 1000 registros duplicados removidos
+2026-07-27 14:39:42,508 | INFO | etl.silver | remover_duplicatas finalizada em 0.441 segundos
+2026-07-27 14:39:42,511 | INFO | etl.silver | Iniciando tratar_formato_cpf (100000 registros)
+2026-07-27 14:39:42,512 | INFO | etl.silver | Executando tratamento de formato de CPF...
+2026-07-27 14:39:42,815 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2414 valores reformatados (removido 'X' e adicionada pontuação)
+2026-07-27 14:39:42,815 | INFO | etl.silver | tratar_formato_cpf finalizada em 0.303 segundos
+2026-07-27 14:39:42,816 | INFO | etl.silver | Iniciando tratar_nulos_texto (100000 registros)
+2026-07-27 14:39:42,817 | INFO | etl.silver | Executando tratamento de valores nulos em colunas de texto...
+2026-07-27 14:39:42,863 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2488 valores '123' anulados
+2026-07-27 14:39:42,866 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 4488 valores nulos preenchidos com 'nao_informado'
+2026-07-27 14:39:42,882 | WARNING | etl.silver | [AVISO] 'Cidade': 2000 valores nulos preenchidos com 'nao_informado'
+2026-07-27 14:39:42,883 | INFO | etl.silver | tratar_nulos_texto finalizada em 0.067 segundos
+2026-07-27 14:39:42,884 | INFO | etl.silver | Iniciando criar_flag_avaliacao (100000 registros)
+2026-07-27 14:39:42,887 | INFO | etl.silver | Executando criação da coluna 'Avaliacao informada'...
+2026-07-27 14:39:42,892 | INFO | etl.silver | [OK] Coluna 'Avaliacao informada' criada a partir de 'Avaliação do produto'
+2026-07-27 14:39:42,896 | INFO | etl.silver | criar_flag_avaliacao finalizada em 0.009 segundos
+2026-07-27 14:39:42,896 | INFO | etl.silver | Iniciando tratar_datas (100000 registros)
+2026-07-27 14:39:42,897 | INFO | etl.silver | Executando tratamento de datas...
+2026-07-27 14:40:18,887 | WARNING | etl.silver | [AVISO] 'Data da venda': 0 datas não reconhecidas
+2026-07-27 14:40:54,861 | WARNING | etl.silver | [AVISO] 'Data da retirada': 0 datas não reconhecidas
+2026-07-27 14:40:54,861 | INFO | etl.silver | tratar_datas finalizada em 71.964 segundos
+2026-07-27 14:40:54,862 | INFO | etl.silver | Iniciando padronizar_colunas_texto (100000 registros)
+2026-07-27 14:40:54,862 | INFO | etl.silver | Executando padronização de colunas de texto...
+2026-07-27 14:40:55,246 | INFO | etl.silver | [OK] Colunas de texto padronizadas: ['Cidade', 'Status de envio']
+2026-07-27 14:40:55,247 | INFO | etl.silver | padronizar_colunas_texto finalizada em 0.385 segundos
+2026-07-27 14:40:55,248 | INFO | etl.silver | Iniciando padronizar_coluna_estado (100000 registros)
+2026-07-27 14:40:55,248 | INFO | etl.silver | Executando padronização da coluna de estado...
+2026-07-27 14:40:55,474 | INFO | etl.silver | [OK] Coluna 'Estado' padronizada para sigla (UF)
+2026-07-27 14:40:55,475 | INFO | etl.silver | padronizar_coluna_estado finalizada em 0.227 segundos
+2026-07-27 14:40:55,476 | INFO | etl.silver | Iniciando tratar_frete_nulo (100000 registros)
+2026-07-27 14:40:55,476 | INFO | etl.silver | Executando tratamento de nulos em 'Valor do frete'...
+2026-07-27 14:40:55,534 | WARNING | etl.silver | [AVISO] 'Valor do frete': 2000 valores nulos preenchidos com a mediana por 'Estado'
+2026-07-27 14:40:55,535 | INFO | etl.silver | tratar_frete_nulo finalizada em 0.058 segundos
+2026-07-27 14:40:55,536 | INFO | etl.silver | Iniciando tratar_produtos (100000 registros)
+2026-07-27 14:40:55,536 | INFO | etl.silver | Executando tratamento de nomes de produto...
+2026-07-27 14:40:55,740 | INFO | etl.silver | [OK] Todos os valores de 'Produto' foram reconhecidos ou corrigidos.
+2026-07-27 14:40:55,741 | INFO | etl.silver | tratar_produtos finalizada em 0.205 segundos
+2026-07-27 14:40:55,741 | INFO | etl.silver | Iniciando tratar_sexo (100000 registros)
+2026-07-27 14:40:55,742 | INFO | etl.silver | Executando padronização da coluna de sexo...
+2026-07-27 14:40:55,946 | INFO | etl.silver | [OK] Coluna 'Sexo do cliente' padronizada. Valores únicos: <ArrowStringArray>
+['M', 'F', 'Outro']
+Length: 3, dtype: str
+2026-07-27 14:40:55,947 | INFO | etl.silver | tratar_sexo finalizada em 0.205 segundos
+2026-07-27 14:40:55,947 | INFO | etl.silver | Iniciando tratar_valores_negativos (100000 registros)
+2026-07-27 14:40:55,948 | INFO | etl.silver | Executando correção de valores negativos...
+2026-07-27 14:40:55,952 | WARNING | etl.silver | [AVISO] 'Quantidade vendida': 2000 valores negativos corrigidos para positivos
+2026-07-27 14:40:55,955 | WARNING | etl.silver | [AVISO] 'Preço unitário': 2000 valores negativos corrigidos para positivos
+2026-07-27 14:40:55,955 | INFO | etl.silver | tratar_valores_negativos finalizada em 0.008 segundos
+2026-07-27 14:40:55,956 | INFO | etl.silver | Iniciando tratar_email_sem_arroba (100000 registros)
+2026-07-27 14:40:55,956 | INFO | etl.silver | Executando correção de e-mails sem '@'...
+2026-07-27 14:40:56,023 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1324 valores sem '@' corrigidos (inserido antes de 'exemplo.com')
+2026-07-27 14:40:56,024 | INFO | etl.silver | tratar_email_sem_arroba finalizada em 0.068 segundos
+2026-07-27 14:40:56,025 | INFO | etl.silver | Iniciando adicionar_dominio_email (100000 registros)
+2026-07-27 14:40:56,025 | INFO | etl.silver | Executando verificação de domínio de e-mail...
+2026-07-27 14:40:56,046 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1312 valores sem '@exemplo.com' corrigidos
+2026-07-27 14:40:56,047 | INFO | etl.silver | adicionar_dominio_email finalizada em 0.022 segundos
+2026-07-27 14:40:56,048 | INFO | etl.silver | Iniciando transformar_para_bool (100000 registros)
+2026-07-27 14:40:56,048 | INFO | etl.silver | Executando transformação de colunas de texto para booleano...
+2026-07-27 14:40:56,116 | INFO | etl.silver | [OK] 'Status de desconto': todos os valores transformados para booleano
+2026-07-27 14:40:56,233 | INFO | etl.silver | [OK] 'Item promocional': todos os valores transformados para booleano
+2026-07-27 14:40:56,262 | INFO | etl.silver | transformar_para_bool finalizada em 0.213 segundos
+2026-07-27 14:40:56,264 | INFO | etl.silver | Iniciando normalizar_nome_coluna (100000 registros)
+2026-07-27 14:40:56,267 | INFO | etl.silver | Normalizando nomes das colunas...
+2026-07-27 14:40:56,272 | INFO | etl.silver | [OK] Quantidade de nomes das colunas normalizados: 27
+2026-07-27 14:40:56,272 | INFO | etl.silver | normalizar_nome_coluna finalizada em 0.005 segundos
+2026-07-27 14:40:57,174 | INFO | pipeline.quality | [silver] Qualidade validada: 100000 linhas, 27 colunas, 0 duplicatas.
+2026-07-27 14:40:57,180 | INFO | pipeline.main | Etapa 3/4: GOLD — modelagem dimensional e agregações
+2026-07-27 14:40:57,771 | INFO | pipeline.gold | dim_produto criada com 3 linhas
+2026-07-27 14:40:59,629 | INFO | pipeline.gold | dim_cliente criada com 95514 linhas
+2026-07-27 14:40:59,700 | INFO | pipeline.gold | dim_localidade criada com 42 linhas
+2026-07-27 14:40:59,779 | INFO | pipeline.gold | dim_tempo criada com 1096 linhas
+2026-07-27 14:41:00,994 | INFO | pipeline.gold | fato_vendas criada com 100000 linhas
+2026-07-27 14:41:01,134 | INFO | pipeline.gold | Tabelas agregadas (agg_vendas_mensal_produto, agg_vendas_por_regiao, agg_logistica) criadas.
+2026-07-27 14:41:01,195 | INFO | pipeline.gold | serie_temporal_estoque criada com 3285 linhas
+2026-07-27 14:41:02,037 | INFO | pipeline.gold | Camada GOLD construída com sucesso em C:\Users\nicolas.pohl\desafio_final_python_novo\data\gold\dw_vendas.duckdb
+2026-07-27 14:41:02,061 | INFO | pipeline.main | Etapa 4/4: Validação de integridade e reconciliação
+2026-07-27 14:41:02,144 | INFO | pipeline.quality | Validação de integridade da gold concluída: {'fato_vendas.data_key_nulos': 0, 'fato_vendas.produto_key_nulos': 0, 'fato_vendas.cliente_key_nulos': 0, 'fato_vendas.localidade_key_nulos': 0, 'dim_produto_linhas': 3, 'dim_cliente_linhas': 95514, 'dim_localidade_linhas': 42, 'dim_tempo_linhas': 1096, 'fato_vendas_linhas': 100000, 'agg_vendas_mensal_produto_linhas': 108, 'agg_vendas_por_regiao_linhas': 432, 'agg_logistica_linhas': 144, 'serie_temporal_estoque_linhas': 3285, 'quantidade_vendida_invalida': 0}
+2026-07-27 14:41:02,229 | INFO | pipeline.quality | Reconciliação silver -> gold OK: {'soma_quantidade_silver': 300475, 'soma_quantidade_gold': 300475, 'reconciliacao_quantidade_ok': True, 'linhas_silver': 100000, 'linhas_gold': 100000, 'reconciliacao_linhas_ok': True}
+2026-07-27 14:41:02,243 | INFO | pipeline.main | ========== PIPELINE CONCLUÍDO COM SUCESSO ==========
+2026-07-28 13:40:34,230 | INFO | pipeline.main | ========== INÍCIO DO PIPELINE ==========
+2026-07-28 13:40:34,232 | INFO | pipeline.main | Etapa 1/4: BRONZE — ingestão do dado bruto
+2026-07-28 13:40:36,053 | INFO | pipeline.bronze | Arquivo lido: Dataset_vendas_1.csv (101000 linhas, 21 colunas)
+2026-07-28 13:40:36,069 | INFO | pipeline.bronze | Bronze concluída: 101000 linhas com metadados de auditoria adicionados.
+2026-07-28 13:40:39,526 | INFO | pipeline.quality | [bronze] Qualidade validada: 101000 linhas, 24 colunas, 0 duplicatas.
+2026-07-28 13:40:39,539 | INFO | pipeline.main | Etapa 2/4: SILVER — limpeza e padronização
+2026-07-28 13:40:39,766 | INFO | etl.silver | Iniciando conversao_tipos (101000 registros)
+2026-07-28 13:40:39,766 | INFO | etl.silver | Convertendo tipos das colunas...
+2026-07-28 13:40:40,655 | INFO | etl.silver | conversao_tipos finalizada em 0.892 segundos
+2026-07-28 13:40:40,656 | INFO | etl.silver | Iniciando remover_duplicatas (101000 registros)
+2026-07-28 13:40:40,657 | INFO | etl.silver | Removendo registros duplicados...
+2026-07-28 13:40:41,499 | WARNING | etl.silver | [AVISO] 1000 registros duplicados removidos
+2026-07-28 13:40:41,503 | INFO | etl.silver | remover_duplicatas finalizada em 0.850 segundos
+2026-07-28 13:40:41,529 | INFO | etl.silver | Iniciando tratar_formato_cpf (100000 registros)
+2026-07-28 13:40:41,531 | INFO | etl.silver | Executando tratamento de formato de CPF...
+2026-07-28 13:40:41,849 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2414 valores reformatados (removido 'X' e adicionada pontuação)
+2026-07-28 13:40:41,852 | INFO | etl.silver | tratar_formato_cpf finalizada em 0.323 segundos
+2026-07-28 13:40:41,853 | INFO | etl.silver | Iniciando tratar_nulos_texto (100000 registros)
+2026-07-28 13:40:41,853 | INFO | etl.silver | Executando tratamento de valores nulos em colunas de texto...
+2026-07-28 13:40:41,948 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 2488 valores '123' anulados
+2026-07-28 13:40:41,964 | WARNING | etl.silver | [AVISO] 'CPF do cliente': 4488 valores nulos preenchidos com 'nao_informado'
+2026-07-28 13:40:42,005 | WARNING | etl.silver | [AVISO] 'Cidade': 2000 valores nulos preenchidos com 'nao_informado'
+2026-07-28 13:40:42,007 | INFO | etl.silver | tratar_nulos_texto finalizada em 0.154 segundos
+2026-07-28 13:40:42,007 | INFO | etl.silver | Iniciando criar_flag_avaliacao (100000 registros)
+2026-07-28 13:40:42,008 | INFO | etl.silver | Executando criação da coluna 'Avaliacao informada'...
+2026-07-28 13:40:42,011 | INFO | etl.silver | [OK] Coluna 'Avaliacao informada' criada a partir de 'Avaliação do produto'
+2026-07-28 13:40:42,012 | INFO | etl.silver | criar_flag_avaliacao finalizada em 0.004 segundos
+2026-07-28 13:40:42,012 | INFO | etl.silver | Iniciando tratar_datas (100000 registros)
+2026-07-28 13:40:42,014 | INFO | etl.silver | Executando tratamento de datas...
+2026-07-28 13:41:58,596 | WARNING | etl.silver | [AVISO] 'Data da venda': 0 datas não reconhecidas
+2026-07-28 13:43:06,565 | WARNING | etl.silver | [AVISO] 'Data da retirada': 0 datas não reconhecidas
+2026-07-28 13:43:06,567 | INFO | etl.silver | tratar_datas finalizada em 144.854 segundos
+2026-07-28 13:43:06,567 | INFO | etl.silver | Iniciando padronizar_colunas_texto (100000 registros)
+2026-07-28 13:43:06,568 | INFO | etl.silver | Executando padronização de colunas de texto...
+2026-07-28 13:43:07,124 | INFO | etl.silver | [OK] Colunas de texto padronizadas: ['Cidade', 'Status de envio']
+2026-07-28 13:43:07,144 | INFO | etl.silver | padronizar_colunas_texto finalizada em 0.576 segundos
+2026-07-28 13:43:07,149 | INFO | etl.silver | Iniciando padronizar_coluna_estado (100000 registros)
+2026-07-28 13:43:07,151 | INFO | etl.silver | Executando padronização da coluna de estado...
+2026-07-28 13:43:07,607 | INFO | etl.silver | [OK] Coluna 'Estado' padronizada para sigla (UF)
+2026-07-28 13:43:07,608 | INFO | etl.silver | padronizar_coluna_estado finalizada em 0.457 segundos
+2026-07-28 13:43:07,610 | INFO | etl.silver | Iniciando tratar_frete_nulo (100000 registros)
+2026-07-28 13:43:07,611 | INFO | etl.silver | Executando tratamento de nulos em 'Valor do frete'...
+2026-07-28 13:43:07,709 | WARNING | etl.silver | [AVISO] 'Valor do frete': 2000 valores nulos preenchidos com a mediana por 'Estado'
+2026-07-28 13:43:07,711 | INFO | etl.silver | tratar_frete_nulo finalizada em 0.100 segundos
+2026-07-28 13:43:07,712 | INFO | etl.silver | Iniciando tratar_produtos (100000 registros)
+2026-07-28 13:43:07,713 | INFO | etl.silver | Executando tratamento de nomes de produto...
+2026-07-28 13:43:08,082 | INFO | etl.silver | [OK] Todos os valores de 'Produto' foram reconhecidos ou corrigidos.
+2026-07-28 13:43:08,083 | INFO | etl.silver | tratar_produtos finalizada em 0.370 segundos
+2026-07-28 13:43:08,084 | INFO | etl.silver | Iniciando tratar_sexo (100000 registros)
+2026-07-28 13:43:08,085 | INFO | etl.silver | Executando padronização da coluna de sexo...
+2026-07-28 13:43:08,325 | INFO | etl.silver | [OK] Coluna 'Sexo do cliente' padronizada. Valores únicos: ['M' 'F' 'Outro']
+2026-07-28 13:43:08,326 | INFO | etl.silver | tratar_sexo finalizada em 0.241 segundos
+2026-07-28 13:43:08,327 | INFO | etl.silver | Iniciando tratar_valores_negativos (100000 registros)
+2026-07-28 13:43:08,327 | INFO | etl.silver | Executando correção de valores negativos...
+2026-07-28 13:43:08,332 | WARNING | etl.silver | [AVISO] 'Quantidade vendida': 2000 valores negativos corrigidos para positivos
+2026-07-28 13:43:08,337 | WARNING | etl.silver | [AVISO] 'Preço unitário': 2000 valores negativos corrigidos para positivos
+2026-07-28 13:43:08,338 | INFO | etl.silver | tratar_valores_negativos finalizada em 0.010 segundos
+2026-07-28 13:43:08,341 | INFO | etl.silver | Iniciando tratar_email_sem_arroba (100000 registros)
+2026-07-28 13:43:08,348 | INFO | etl.silver | Executando correção de e-mails sem '@'...
+2026-07-28 13:43:08,644 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1324 valores sem '@' corrigidos (inserido antes de 'exemplo.com')
+2026-07-28 13:43:08,645 | INFO | etl.silver | tratar_email_sem_arroba finalizada em 0.298 segundos
+2026-07-28 13:43:08,646 | INFO | etl.silver | Iniciando adicionar_dominio_email (100000 registros)
+2026-07-28 13:43:08,647 | INFO | etl.silver | Executando verificação de domínio de e-mail...
+2026-07-28 13:43:08,729 | WARNING | etl.silver | [AVISO] 'E-mail de contato': 1312 valores sem '@exemplo.com' corrigidos
+2026-07-28 13:43:08,731 | INFO | etl.silver | adicionar_dominio_email finalizada em 0.084 segundos
+2026-07-28 13:43:08,732 | INFO | etl.silver | Iniciando transformar_para_bool (100000 registros)
+2026-07-28 13:43:08,733 | INFO | etl.silver | Executando transformação de colunas de texto para booleano...
+2026-07-28 13:43:08,892 | INFO | etl.silver | [OK] 'Status de desconto': todos os valores transformados para booleano
+2026-07-28 13:43:09,041 | INFO | etl.silver | [OK] 'Item promocional': todos os valores transformados para booleano
+2026-07-28 13:43:09,042 | INFO | etl.silver | transformar_para_bool finalizada em 0.309 segundos
+2026-07-28 13:43:09,042 | INFO | etl.silver | Iniciando normalizar_nome_coluna (100000 registros)
+2026-07-28 13:43:09,043 | INFO | etl.silver | Normalizando nomes das colunas...
+2026-07-28 13:43:09,046 | INFO | etl.silver | [OK] Quantidade de nomes das colunas normalizados: 27
+2026-07-28 13:43:09,048 | INFO | etl.silver | normalizar_nome_coluna finalizada em 0.005 segundos
+2026-07-28 13:43:11,175 | INFO | pipeline.quality | [silver] Qualidade validada: 100000 linhas, 27 colunas, 0 duplicatas.
+2026-07-28 13:43:11,185 | INFO | pipeline.main | Etapa 3/4: GOLD — modelagem dimensional e agregações
+2026-07-28 13:43:11,583 | INFO | pipeline.gold | dim_produto criada com 3 linhas
+2026-07-28 13:43:14,420 | INFO | pipeline.gold | dim_cliente criada com 95514 linhas
+2026-07-28 13:43:14,615 | INFO | pipeline.gold | dim_localidade criada com 42 linhas
+2026-07-28 13:43:14,707 | INFO | pipeline.gold | dim_tempo criada com 1096 linhas
+2026-07-28 13:43:15,755 | INFO | pipeline.gold | fato_vendas criada com 100000 linhas
+2026-07-28 13:43:15,916 | INFO | pipeline.gold | Tabelas agregadas (agg_vendas_mensal_produto, agg_vendas_por_regiao, agg_logistica) criadas.
+2026-07-28 13:43:15,993 | INFO | pipeline.gold | serie_temporal_estoque criada com 3285 linhas
+2026-07-28 13:43:17,172 | INFO | pipeline.gold | Camada GOLD construída com sucesso em C:\Users\nicolas.pohl\desafio_final_python_novo\data\gold\dw_vendas.duckdb
+2026-07-28 13:43:17,224 | INFO | pipeline.main | Etapa 4/4: Validação de integridade e reconciliação
+2026-07-28 13:43:17,326 | INFO | pipeline.quality | Validação de integridade da gold concluída: {'fato_vendas.data_key_nulos': 0, 'fato_vendas.produto_key_nulos': 0, 'fato_vendas.cliente_key_nulos': 0, 'fato_vendas.localidade_key_nulos': 0, 'dim_produto_linhas': 3, 'dim_cliente_linhas': 95514, 'dim_localidade_linhas': 42, 'dim_tempo_linhas': 1096, 'fato_vendas_linhas': 100000, 'agg_vendas_mensal_produto_linhas': 108, 'agg_vendas_por_regiao_linhas': 432, 'agg_logistica_linhas': 144, 'serie_temporal_estoque_linhas': 3285, 'quantidade_vendida_invalida': 0}
+2026-07-28 13:43:17,432 | INFO | pipeline.quality | Reconciliação silver -> gold OK: {'soma_quantidade_silver': 300475, 'soma_quantidade_gold': 300475, 'reconciliacao_quantidade_ok': True, 'linhas_silver': 100000, 'linhas_gold': 100000, 'reconciliacao_linhas_ok': True}
+2026-07-28 13:43:17,453 | INFO | pipeline.main | ========== PIPELINE CONCLUÍDO COM SUCESSO ==========

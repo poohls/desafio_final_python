@@ -1,0 +1,22 @@
+{
+  "kpis": {
+    "total_vendas": 100000,
+    "receita_liquida_total": 714971511.6799983,
+    "unidades_vendidas": 300475,
+    "ticket_medio": 7149.72,
+    "dias_entrega_medio": 14.65,
+    "taxa_cancelamento": 32.74,
+    "avaliacao_media_geral": 3.0
+  },
+  "figuras": {
+    "receita_mensal_por_produto": "reports\\figuras\\receita_mensal_por_produto.png",
+    "receita_por_regiao": "reports\\figuras\\receita_por_regiao.png",
+    "receita_por_regiao_horizontal": "reports\\figuras\\receita_por_regiao_horizontal.png",
+    "participacao_produto": "reports\\figuras\\participacao_produto.png",
+    "logistica_dias_entrega": "reports\\figuras\\logistica_dias_entrega.png",
+    "desconto_vs_avaliacao": "reports\\figuras\\desconto_vs_avaliacao.png",
+    "volume_por_faixa_desconto": "reports\\figuras\\volume_por_faixa_desconto.png",
+    "backtest_modelos": "reports\\figuras\\backtest_modelos.png",
+    "previsao_3_meses": "reports\\figuras\\previsao_3_meses.png"
+  }
+}

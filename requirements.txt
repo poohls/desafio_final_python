@@ -1,0 +1,8 @@
+pandas>=2.0
+pyarrow>=14.0
+duckdb>=1.0
+matplotlib>=3.8
+seaborn>=0.13
+streamlit>=1.51
+plotly>=6.0
+fpdf2>=2.8
